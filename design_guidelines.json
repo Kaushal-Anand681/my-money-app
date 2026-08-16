@@ -1,0 +1,231 @@
+{
+  "app_name": "MY MONEY",
+  "personality": "1 iOS-Native Clean",
+  "personality_one_liner": "A hyper-clean, professional, and trustworthy iOS-native experience that frames financial data with absolute clarity and structural precision.",
+  "color": {
+    "surface": "#F9FAFB",
+    "onSurface": "#111827",
+    "surfaceSecondary": "#FFFFFF",
+    "onSurfaceSecondary": "#4B5563",
+    "surfaceTertiary": "#F3F4F6",
+    "onSurfaceTertiary": "#6B7280",
+    "surfaceInverse": "#1F2937",
+    "onSurfaceInverse": "#F9FAFB",
+    "brand": "#111827",
+    "brandPrimary": "#111827",
+    "onBrandPrimary": "#F9FAFB",
+    "brandSecondary": "#E5E7EB",
+    "onBrandSecondary": "#1F2937",
+    "brandTertiary": "#F3F4F6",
+    "onBrandTertiary": "#374151",
+    "success": "#34C759",
+    "onSuccess": "#FFFFFF",
+    "warning": "#FFCC00",
+    "onWarning": "#111827",
+    "error": "#FF3B30",
+    "onError": "#FFFFFF",
+    "info": "#007AFF",
+    "onInfo": "#FFFFFF",
+    "income": "#34C759",
+    "onIncome": "#FFFFFF",
+    "expense": "#FF3B30",
+    "onExpense": "#FFFFFF",
+    "loan": "#007AFF",
+    "onLoan": "#FFFFFF",
+    "investment": "#AF52DE",
+    "onInvestment": "#FFFFFF",
+    "insurance": "#FF9500",
+    "onInsurance": "#FFFFFF",
+    "border": "#E5E7EB",
+    "borderStrong": "#D1D5DB",
+    "divider": "#F3F4F6"
+  },
+  "dark_color": {
+    "surface": "#111111",
+    "onSurface": "#F9FAFB",
+    "surfaceSecondary": "#1C1C1E",
+    "onSurfaceSecondary": "#9CA3AF",
+    "surfaceTertiary": "#2C2C2E",
+    "onSurfaceTertiary": "#8E8E93",
+    "surfaceInverse": "#E5E7EB",
+    "onSurfaceInverse": "#111827",
+    "brand": "#F9FAFB",
+    "brandPrimary": "#F9FAFB",
+    "onBrandPrimary": "#111827",
+    "brandSecondary": "#374151",
+    "onBrandSecondary": "#F3F4F6",
+    "brandTertiary": "#2C2C2E",
+    "onBrandTertiary": "#D1D5DB",
+    "success": "#32D74B",
+    "onSuccess": "#FFFFFF",
+    "warning": "#FFD60A",
+    "onWarning": "#111111",
+    "error": "#FF453A",
+    "onError": "#FFFFFF",
+    "info": "#0A84FF",
+    "onInfo": "#FFFFFF",
+    "income": "#32D74B",
+    "onIncome": "#FFFFFF",
+    "expense": "#FF453A",
+    "onExpense": "#FFFFFF",
+    "loan": "#0A84FF",
+    "onLoan": "#FFFFFF",
+    "investment": "#BF5AF2",
+    "onInvestment": "#FFFFFF",
+    "insurance": "#FF9F0A",
+    "onInsurance": "#FFFFFF",
+    "border": "#38383A",
+    "borderStrong": "#48484A",
+    "divider": "#2C2C2E"
+  },
+  "typography": {
+    "displayFontFamily": "Plus Jakarta Sans",
+    "textFontFamily": "Plus Jakarta Sans",
+    "monoFontFamily": "Space Grotesk",
+    "scale": {
+      "sm": 12,
+      "base": 14,
+      "lg": 16,
+      "xl": 20,
+      "2xl": 24
+    }
+  },
+  "spacing": {
+    "rule": "Generous iOS-native padding. Group related elements tightly, separate distinct modules with larger margins. Avoid cramping edge-to-edge data without breathing room.",
+    "xs": 4,
+    "sm": 8,
+    "md": 12,
+    "lg": 16,
+    "xl": 24,
+    "2xl": 32,
+    "3xl": 48
+  },
+  "radius_tokens": {
+    "sm": 6,
+    "md": 12,
+    "lg": 20,
+    "pill": 999
+  },
+  "shadow_tier": 1,
+  "navigation": "bottom_tabs",
+  "icon_set": "Ionicons",
+  "glassmorphism": {
+    "enabled": true,
+    "do's": [
+      "Use frosted glass on the bottom tab bar.",
+      "Use on the hero 'Net Worth' card over the abstract background.",
+      "Use on sticky section headers (e.g., in transactions list).",
+      "Use on the floating '+' FAB action button (brandTertiary tint)."
+    ],
+    "dont's": [
+      "Do not use on regular list rows.",
+      "Do not use on form inputs or dense data tables."
+    ]
+  },
+  "platform_libraries": {
+    "glass": {
+      "ios": "expo-glass-effect",
+      "android": "expo-blur",
+      "low_end_android_fallback": "solid surfaceSecondary"
+    },
+    "image": "expo-image",
+    "blur": "expo-blur",
+    "bottom_sheet": "@gorhom/bottom-sheet",
+    "animation": "react-native-reanimated",
+    "gesture": "react-native-gesture-handler"
+  },
+  "screens": [
+    {
+      "name": "Home Dashboard",
+      "purpose": "A high-level command center showing Net Worth, Monthly Cash Flow, and a summary of all financial pillars.",
+      "states": {
+        "loading": "Skeleton loaders for the hero card and summary widgets.",
+        "empty": "Empty state illustration with a prompt to 'Add your first transaction or load sample data'.",
+        "error": "Failed to load dashboard data. [Retry button]"
+      },
+      "layout": "Header with Profile/Settings & Notifications. Hero Card (Glassmorphism over abstract wallpaper) displaying Net Worth and Monthly Cash Flow (Income vs Expense). Below Hero: Grid or horizontal scroll of 'Pillars' (Loans, Investments, Insurance, Goals) using their respective color-tinted icons. Recent Transactions list at the bottom. Floating '+' FAB (bottom right) for quick additions."
+    },
+    {
+      "name": "Transactions",
+      "purpose": "Detailed ledger of all income, expense, and transfer movements.",
+      "states": {
+        "loading": "List skeletons.",
+        "empty": "No transactions found for this period.",
+        "error": "Could not load transactions. [Retry button]"
+      },
+      "layout": "Sticky Header with Date Range selector. Top segmented control (All, Income, Expense). Grouped list by date (e.g., 'Today', 'Yesterday'). Each row features an icon tinted by category (Green for income, Red for expense, etc.), Title, Subtitle (account), and right-aligned Amount (Green for +, Red for -). Safe area padding at bottom for FAB."
+    },
+    {
+      "name": "Portfolio (Investments, Loans, Insurance)",
+      "purpose": "Consolidated view of all assets, liabilities, and covers.",
+      "states": {
+        "loading": "Chart and list skeletons.",
+        "empty": "No portfolio data. 'Start tracking your assets'.",
+        "error": "Error loading portfolio. [Retry button]"
+      },
+      "layout": "Top sticky segmented control: [Investments | Loans | Insurance]. Investments Tab: Donut chart of asset allocation, list of MFs/SIPs/Stocks, SIP Calendar button. Loans Tab: Active loan cards (showing EMI progress, outstanding amount, 'Part-Payment' CTA). Insurance Tab: Policy cards (Term, Health, ULIP) indicating coverage vs premium."
+    },
+    {
+      "name": "Reports",
+      "purpose": "Visual analytics for cash flow, net worth trends, and category breakdowns.",
+      "states": {
+        "loading": "Chart skeleton loaders.",
+        "empty": "Not enough data to generate reports.",
+        "error": "Failed to generate report. [Retry button]"
+      },
+      "layout": "Scrollable dashboard of charts. Net Worth Trend (Line Chart). Monthly Cash Flow (Bar Chart - Income vs Expense). Expense Breakdown (Pie Chart). Card-based layout with clear typographic hierarchy and bold totals."
+    },
+    {
+      "name": "Add Entry (Action Sheet / Modal)",
+      "purpose": "Frictionless creation of income or expense.",
+      "states": {
+        "loading": "Saving...",
+        "empty": "N/A",
+        "error": "Failed to save entry."
+      },
+      "layout": "Full-screen modal or tall Bottom Sheet. Massive numeric keypad or huge amount input at the top. Segmented toggle (Income / Expense). Category selector (grid of tinted icons). Date and Note fields. Sticky 'Save' button pinned to keyboard."
+    },
+    {
+      "name": "Loan Detail & Part-Payment",
+      "purpose": "Manage a specific loan, view amortization, and calculate part-payment impact.",
+      "states": {
+        "loading": "Loading loan details...",
+        "empty": "N/A",
+        "error": "Error fetching loan schedule."
+      },
+      "layout": "Hero section showing Outstanding Principal and Next EMI date. Action buttons: [Pay EMI] [Part-Payment]. Part-Payment Calculator card: Input amount -> shows 'Interest Saved' & 'New Tenure'. Scrollable Amortization schedule below."
+    },
+    {
+      "name": "ULIP Detail",
+      "purpose": "Track the dual nature of Unit Linked Insurance Plans.",
+      "states": {
+        "loading": "Loading policy...",
+        "empty": "N/A",
+        "error": "Error loading policy details."
+      },
+      "layout": "Split summary card: Left side shows 'Life Cover' (Insurance - Orange), Right side shows 'Fund Value' (Investment - Purple). List of historical premium payments and current NAV/units."
+    }
+  ],
+  "images": {
+    "hero_background": {
+      "url": "https://images.unsplash.com/photo-1557683316-973673baf926?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1ODB8MHwxfHNlYXJjaHwxfHxhYnN0cmFjdCUyMGdyYWRpZW50JTIwbGlnaHQlMjB3YWxscGFwZXJ8ZW58MHx8fHwxNzg2ODU2NTA5fDA&ixlib=rb-4.1.0&q=85",
+      "dark": "https://images.unsplash.com/photo-1614851099511-773084f6911d?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA3MDB8MHwxfHNlYXJjaHwxfHxhYnN0cmFjdCUyMGdyYWRpZW50JTIwZGFyayUyMHdhbGxwYXBlcnxlbnwwfHx8fDE3ODY4NTY1MDl8MA&ixlib=rb-4.1.0&q=85",
+      "alt": "Abstract gradient wallpaper for hero card backdrop"
+    },
+    "empty_wallet": {
+      "url": "https://images.unsplash.com/photo-1614260938313-a7fc1a7ad0d2?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxODl8MHwxfHNlYXJjaHwxfHxlbXB0eSUyMHdhbGxldCUyMGlsbHVzdHJhdGlvbnxlbnwwfHx8fDE3ODY4NTY1MDl8MA&ixlib=rb-4.1.0&q=85",
+      "alt": "Empty wallet indicating no data or zero balance"
+    }
+  },
+  "instructions_to_main_agent": [
+    "Strictly follow the color coding requested by the user: Green=income, Red=expense, Blue=loans, Purple=investments, Orange=insurance. Map these to the custom color tokens provided.",
+    "Use a mono font (`Space Grotesk` or `JetBrains Mono`) for financial amounts and numbers where possible to enforce tabular alignment and readability. Use `Plus Jakarta Sans` for standard typography.",
+    "To resolve the 7 bottom nav items limit, implement a 4-tab system: Home | Transactions | Portfolio | Reports. Group Loans, Investments, and Insurance under the 'Portfolio' tab via a top segmented control.",
+    "Place the Settings, Lock config, and 'Load Sample Data' options inside a Settings screen accessed via a header icon on the Home Dashboard.",
+    "Format all amounts in INR (₹) using the Indian numbering system (e.g., ₹ 1,50,000) and dates in DD/MM/YYYY.",
+    "Implement the floating '+' button as a glassmorphism FAB on the Home and Transactions screens for quick entry.",
+    "Ensure glassmorphism is applied gracefully on hero cards (using the provided abstract wallpapers) with gradient-to-dark scrims ensuring readable text.",
+    "Add 'Part-payment calculator' and 'Amortization chart' modules strictly to the Loan Detail screen.",
+    "Design the UI to remain fully operable one-handed (e.g., anchor primary CTAs like 'Save' or 'Pay' to the bottom of the screen, just above the safe area)."
+  ]
+}

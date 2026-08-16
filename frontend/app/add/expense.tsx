@@ -1,41 +1,46 @@
 import { View, Text, ScrollView, Pressable, KeyboardAvoidingView, Platform, TextInput } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
-import { useState } from 'react';
+import { useState, useMemo } from 'react';
 import { useTheme, spacing, radius } from '@/src/theme/theme';
 import { useStore } from '@/src/store/store';
 import { actions } from '@/src/store/actions';
 import { Header, Field, Button, Chip } from '@/src/components/ui';
-import { PAYMENT_METHODS } from '@/src/store/types';
+import { PAYMENT_METHODS, Transaction } from '@/src/store/types';
 import { formatDate, parseAmount } from '@/src/utils/format';
 import { Ionicons } from '@expo/vector-icons';
 
 export default function AddExpenseIncome() {
-  const params = useLocalSearchParams<{ kind?: string }>();
+  const params = useLocalSearchParams<{ kind?: string; editId?: string }>();
   const router = useRouter();
-  const { colors } = useTheme();
+  const txns = useStore(s => s.transactions);
+  const edit = useMemo(() => (params.editId ? txns.find(t => t.id === params.editId) : undefined), [txns, params.editId]);
   const kind = (params.kind === 'income' ? 'income' : 'expense') as 'income' | 'expense';
-  return <Form kind={kind} onDone={() => router.back()} />;
+  return <Form kind={kind} edit={edit} onDone={() => router.back()} />;
 }
 
-export function Form({ kind, onDone }: { kind: 'income' | 'expense'; onDone: () => void }) {
+export function Form({ kind, onDone, edit }: { kind: 'income' | 'expense'; onDone: () => void; edit?: Transaction }) {
   const { colors } = useTheme();
   const router = useRouter();
   const store = useStore();
-  const [amount, setAmount] = useState('');
+  const [amount, setAmount] = useState(edit ? String(edit.amount) : '');
   const cats = store.categories.filter(c => c.kind === kind);
-  const [catId, setCatId] = useState(cats[0]?.id);
-  const [accId, setAccId] = useState(store.accounts[0]?.id);
-  const [pay, setPay] = useState('UPI');
-  const [notes, setNotes] = useState('');
-  const [date, setDate] = useState(new Date());
+  const [catId, setCatId] = useState(edit ? (cats.find(c => c.id === edit.categoryId)?.id || cats.find(c => c.name === edit.category)?.id || cats[0]?.id) : cats[0]?.id);
+  const [accId, setAccId] = useState(edit?.accountId || store.accounts[0]?.id);
+  const [pay, setPay] = useState(edit?.paymentMethod || 'UPI');
+  const [notes, setNotes] = useState(edit?.notes || '');
+  const [date, setDate] = useState(edit ? new Date(edit.date) : new Date());
   const color = kind === 'income' ? colors.income : colors.expense;
-  const title = kind === 'income' ? 'Add Income' : 'Add Expense';
+  const title = `${edit ? 'Edit' : 'Add'} ${kind === 'income' ? 'Income' : 'Expense'}`;
   const cat = cats.find(c => c.id === catId);
 
   const save = () => {
     const amt = parseAmount(amount);
     if (amt <= 0) return;
-    actions.addTransaction({ type: kind, amount: amt, date: date.toISOString(), categoryId: catId, category: cat?.name, accountId: accId, paymentMethod: pay, notes });
+    if (edit) {
+      actions.updateTransaction(edit.id, { amount: amt, date: date.toISOString(), categoryId: catId, category: cat?.name, accountId: accId, paymentMethod: pay, notes });
+    } else {
+      actions.addTransaction({ type: kind, amount: amt, date: date.toISOString(), categoryId: catId, category: cat?.name, accountId: accId, paymentMethod: pay, notes });
+    }
     onDone();
   };
 
@@ -79,7 +84,7 @@ export function Form({ kind, onDone }: { kind: 'income' | 'expense'; onDone: () 
         <Field label="Notes" testID="notes-input" value={notes} onChangeText={setNotes} placeholder="Optional" />
       </ScrollView>
       <View style={{ padding: spacing.lg, backgroundColor: colors.surface, borderTopWidth: 1, borderTopColor: colors.divider }}>
-        <Button testID="save-txn" label={`Save ${kind === 'income' ? 'Income' : 'Expense'}`} onPress={save} disabled={parseAmount(amount) <= 0} />
+        <Button testID="save-txn" label={edit ? 'Save Changes' : `Save ${kind === 'income' ? 'Income' : 'Expense'}`} onPress={save} disabled={parseAmount(amount) <= 0} />
       </View>
     </KeyboardAvoidingView>
   );

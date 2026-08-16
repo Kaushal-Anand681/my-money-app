@@ -3,6 +3,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useStore } from '@/src/store/store';
 import { useTheme, spacing, radius } from '@/src/theme/theme';
 import { Card, Amount } from '@/src/components/ui';
+import { InsightsCard } from '@/src/components/insights-card';
 import { formatINR, monthKey, monthName } from '@/src/utils/format';
 import { monthTotals, netWorth, totalAssets, totalLiabilities } from '@/src/store/actions';
 import { useMemo } from 'react';
@@ -80,6 +81,11 @@ export default function Reports() {
             </View>
           )}
         </Card>
+      </View>
+
+      {/* Spending Insights */}
+      <View style={{ paddingHorizontal: spacing.lg, marginTop: spacing.md }}>
+        <InsightsCard />
       </View>
 
       {/* Net worth trend */}

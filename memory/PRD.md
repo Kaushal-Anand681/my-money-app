@@ -35,12 +35,14 @@ Home | Transactions | Portfolio (Investments/Loans/Insurance segmented) | Report
 - [x] Settings: theme toggle, PIN + biometric, profile, accounts, load sample data, delete all, export JSON/CSV, import JSON.
 - [x] PIN lock gate on launch + set-pin flow + keypad.
 - [x] Full dark/light/system theming.
+- [x] Edit & Duplicate transactions: tap txn → detail screen (/transaction/[id]) with Edit (pre-filled form), Duplicate-for-today, 2-tap Delete; linked txns (EMI/SIP/premium) show "Open linked" instead of Edit/Duplicate.
+- [x] SIP Calendar (/tools/sip-calendar, linked from Portfolio→Investments): month grid with status dots, installment list (Paid/Due/Upcoming), Mark Paid creates SIP txn + updates investment, month prev/next nav.
+- [x] Spending Insights: month-vs-last-month category comparison (src/utils/insights.ts + src/components/insights-card.tsx) — compact nudge card on Home, full breakdown card on Reports with NEW/▲/▼ badges.
 
 ## Backlog / Remaining
-- P1: Edit/duplicate transactions (currently add + delete only); SIP calendar view; per-installment SIP tracking UI.
 - P1: Local notification reminders for renewals/EMI/SIP (needs dev build).
-- P2: Live market data API integration (architecture ready, manual NAV/price in v1).
-- P2: Cloud backup (Google Drive), advanced filters (amount/account), category management UI.
+- P2: Live market data API integration (USER DECLINED for now — manual NAV/price stays).
+- P2: Cloud backup (Google Drive), advanced filters (amount/account), category management UI, document attachments for policies/investments.
 
 ## Next Tasks
-- Run testing agent, fix any blocking issues, finalize.
+- Awaiting user verification of Edit/Duplicate, SIP Calendar, Spending Insights (tested OK in iteration_2.json).

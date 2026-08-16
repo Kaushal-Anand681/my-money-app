@@ -8,6 +8,7 @@ import { netWorth, totalAssets, totalLiabilities, monthTotals, totalInvested, to
 import { useTheme, spacing, radius } from '@/src/theme/theme';
 import { formatINR, monthKey, monthName } from '@/src/utils/format';
 import { Card, Amount, Row, Divider } from '@/src/components/ui';
+import { InsightsCard } from '@/src/components/insights-card';
 
 export default function Home() {
   const { colors, isDark } = useTheme();
@@ -102,6 +103,11 @@ export default function Home() {
         </Card>
       </View>
 
+      {/* Spending Insights */}
+      <View style={{ paddingHorizontal: spacing.lg, marginTop: spacing.lg }}>
+        <InsightsCard compact />
+      </View>
+
       {/* Pillars */}
       <View style={{ flexDirection: 'row', paddingHorizontal: spacing.lg, marginTop: spacing.lg, gap: spacing.md }}>
         <PillarCard color={colors.loan} icon="cash-outline" label="Loans" primary={formatINR(totalLoanOutstanding(s as any), { compact: true })} sub={`EMI ${formatINR(totalMonthlyEMI(s as any), { compact: true })}/mo`} onPress={() => router.push('/(tabs)/portfolio?tab=loans')} testID="pillar-loans" />
@@ -175,12 +181,13 @@ function PillarCard({ color, icon, label, primary, sub, onPress, testID }: { col
 
 function TxnRow({ txn }: { txn: any }) {
   const { colors } = useTheme();
+  const router = useRouter();
   const isIncome = ['income', 'dividend', 'interest', 'sale', 'refund'].includes(txn.type);
   const color = isIncome ? colors.income : txn.type === 'loan_emi' || txn.type === 'loan_part_payment' ? colors.loan : txn.type === 'investment' ? colors.investment : txn.type === 'insurance_premium' ? colors.insurance : colors.expense;
   const iconMap: Record<string, any> = { income: 'arrow-down-circle', expense: 'arrow-up-circle', loan_emi: 'cash', loan_part_payment: 'cash', investment: 'trending-up', insurance_premium: 'shield-checkmark', dividend: 'gift', interest: 'add-circle', sale: 'arrow-down-circle', refund: 'return-down-back', transfer: 'swap-horizontal' };
   const icon = iconMap[txn.type] || 'ellipse';
   return (
-    <View style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: spacing.md, gap: spacing.md }}>
+    <Pressable testID={`home-txn-${txn.id}`} onPress={() => router.push(`/transaction/${txn.id}`)} style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: spacing.md, gap: spacing.md }}>
       <View style={{ width: 36, height: 36, borderRadius: 18, backgroundColor: color + '22', alignItems: 'center', justifyContent: 'center' }}>
         <Ionicons name={icon} size={18} color={color} />
       </View>
@@ -189,6 +196,6 @@ function TxnRow({ txn }: { txn: any }) {
         <Text style={{ color: colors.muted, fontSize: 12 }}>{new Date(txn.date).toLocaleDateString('en-GB')}{txn.notes ? ` · ${txn.notes}` : ''}</Text>
       </View>
       <Text style={{ color, fontSize: 15, fontWeight: '700', fontVariant: ['tabular-nums'] as any }}>{isIncome ? '+' : '-'}{formatINR(txn.amount)}</Text>
-    </View>
+    </Pressable>
   );
 }

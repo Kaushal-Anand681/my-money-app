@@ -84,6 +84,11 @@ function InvestmentsSection() {
           </View>
         </View>
       </Card>
+      <Pressable testID="sip-calendar-link" onPress={() => router.push('/tools/sip-calendar')} style={{ padding: spacing.md, backgroundColor: colors.surfaceSecondary, borderRadius: radius.md, borderWidth: 1, borderColor: colors.border, flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>
+        <Ionicons name="calendar-outline" size={22} color={colors.investment} />
+        <Text style={{ flex: 1, color: colors.onSurface, fontWeight: '600' }}>SIP Calendar</Text>
+        <Ionicons name="chevron-forward" size={18} color={colors.muted} />
+      </Pressable>
       {total > 0 && (
         <Card>
           <Text style={{ color: colors.onSurface, fontSize: 15, fontWeight: '700', marginBottom: spacing.md }}>Asset Allocation</Text>

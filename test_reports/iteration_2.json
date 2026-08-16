@@ -1,0 +1,29 @@
+{
+  "summary": "Frontend-only smoke of MY MONEY's three NEW features (Transaction Detail/Edit/Duplicate/Delete, SIP Calendar, Spending Insights) on the mobile web preview (390x844). ALL PRIMARY SCENARIOS PASS. Feature 1: tapping a txn row opens /transaction/<id> with amount/type-badge/category/date/account/payment/notes; Edit pre-fills existing values and Save Changes persists (-₹1,800 -> -₹9,999, notes 'edited-test'); Duplicate for Today adds a new same-category row dated 10/08/2026 (count 4->5); Delete has 2-tap confirm (label flips to 'Tap again to confirm delete', 2nd tap removes; count 5->4); Linked-txn (SIP investment for Parag Parikh Flexi Cap Fund) correctly hides Edit/Duplicate and shows only Delete + 'Open linked investment' which navigates to /investment/<id>. Feature 2: /tools/sip-calendar shows cal-month-label 'August 2026', summary (1 SIP, Total due ₹5.0K, 0/1 completed), 7-col grid with dot on day 5, installment card for Parag Parikh; Mark Paid flips status to Paid, completed->1/1, creates a linked SIP txn in Transactions, and increases Invested on Home from ₹1.29L to ₹1.53L (+11.7%); cal-next moves to September 2026 with no Mark Paid button (future); cal-prev works. Feature 3: insights-card-full on Reports renders 'Spending Insights — This vs Last Month' with NEW badges for Rent/Food/Transport (correct since sample has no prior-month expenses); insights-card-compact on Home shows up to 2 nudge lines ('New spending on Rent 🏠 this month', 'New spending on Food 🍔 this month') and taps navigate to /reports; card is correctly HIDDEN in zero-state after reset-data. Regression: 0 'Maximum update depth exceeded', 0 [error] console messages across all screens visited. No new bugs found in this iteration.",
+  "backend_issues": { "critical": [], "minor": [] },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [],
+    "react_native_issues": []
+  },
+  "test_report_links": ["/app/test_reports/iteration_2.json", "/app/test_reports/iteration_1.json"],
+  "action_items": [
+    "No new action items from this iteration. Pre-existing minor issues from iteration_1 (pointerEvents prop deprecation warning, shadow* prop deprecation, 'Unexpected text node' warnings, add/policy missing testID, add/goal missing target-date, export-json web fallback, monthly-breakdown zero-months clutter) remain open but were NOT in scope of this feature-review request."
+  ],
+  "critical_code_review_comments": [
+    "transaction/[id].tsx correctly uses useMemo for txn and account selectors — no re-render loops observed.",
+    "sip-calendar.tsx isDueInMonth() correctly handles quarterly/annual frequencies and start/end date bounds; day clamps to daysInMonth for months like Feb (Math.min(sipDay, daysInMonth)).",
+    "insights.ts deltaPct is null when previous==0, and InsightsCard renders 'NEW' badge for that case — matches spec.",
+    "InsightsCard compact returns null when list is empty (verified via reset -> Home has no compact card).",
+    "actions.updateTransaction is used from /add/expense when editId is present; existing txn id preserved after save (verified — new txn count unchanged by edit).",
+    "SIP mark-paid creates an investment_txn (type 'sip') tied to sip.id → linked txn detail correctly detects it and shows Open-linked route to /investment/<id>."
+  ],
+  "updated_files": [],
+  "success_rate": { "backend": "n/a (no backend)", "frontend": "100% — 13/13 review scenarios pass (Feature 1: detail/edit/duplicate/delete/linked; Feature 2: cal grid/mark-paid/nav/future-hide; Feature 3: full/compact/nav/zero-state; regression clean)" },
+  "seed_data_creation": "Used built-in /settings > load-sample (testID load-sample) then /settings > reset-data (double-tap) for the zero-state assertion. No external seed created.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "AsyncStorage state resets per browser-automation session — always run /settings > load-sample before feature tests. When enumerating txn row testIDs, filter with /^txn-[a-z0-9]{15,}$/ to exclude 'txn-search', 'txn-edit', 'txn-duplicate', 'txn-delete', 'txn-detail-amount', 'txn-open-linked'. Detail page for linked txns (type in {investment, sale, dividend, interest, loan_emi, loan_part_payment, insurance_premium}) hides Edit/Duplicate and shows Open-linked. Sample data has NO last-month expenses so Insights NEW badges are expected. SIP mark-paid button is testID sip-mark-paid-<investmentId> (NOT installment id) — one button per SIP per month.",
+  "rca_of_issue": "N/A — no bugs discovered this iteration."
+}

@@ -85,12 +85,14 @@ export default function Transactions() {
 
 function TxnItem({ txn, isLast }: { txn: any; isLast: boolean }) {
   const { colors } = useTheme();
+  const router = useRouter();
   const isIncome = ['income', 'dividend', 'interest', 'sale', 'refund'].includes(txn.type);
   const color = isIncome ? colors.income : txn.type === 'loan_emi' || txn.type === 'loan_part_payment' ? colors.loan : txn.type === 'investment' ? colors.investment : txn.type === 'insurance_premium' ? colors.insurance : colors.expense;
   const iconMap: Record<string, any> = { income: 'arrow-down-circle', expense: 'arrow-up-circle', loan_emi: 'cash', loan_part_payment: 'cash', investment: 'trending-up', insurance_premium: 'shield-checkmark', dividend: 'gift', interest: 'add-circle', sale: 'arrow-down-circle', refund: 'return-down-back', transfer: 'swap-horizontal' };
   return (
     <Pressable
       testID={`txn-${txn.id}`}
+      onPress={() => router.push(`/transaction/${txn.id}`)}
       onLongPress={() => actions.deleteTransaction(txn.id)}
       style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: spacing.md, gap: spacing.md, borderBottomWidth: isLast ? 0 : 1, borderBottomColor: colors.divider }}
     >
